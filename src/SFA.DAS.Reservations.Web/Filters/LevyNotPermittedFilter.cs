@@ -42,7 +42,7 @@ namespace SFA.DAS.Reservations.Web.Filters
                 var isAccountSuspended = context.HttpContext.User.Claims.FirstOrDefault(c => c.Type.Equals(ClaimTypes.AuthorizationDecision))?.Value;
                 if (isAccountSuspended != null && isAccountSuspended.Equals("Suspended", StringComparison.CurrentCultureIgnoreCase))
                 {
-                    context.HttpContext.Response.Redirect(RedirectExtension.GetAccountSuspendedRedirectUrl(_configuration["ResourceEnvironmentName"]));
+                    context.HttpContext.Response.Redirect(string.Empty.GetSuspendedRedirectUrl(_configuration["ResourceEnvironmentName"]));
                     return;
                 }
                 
