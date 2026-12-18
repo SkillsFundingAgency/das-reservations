@@ -25,4 +25,8 @@
     <Folder Include="Commitments\Queries\" />
   </ItemGroup>
 
+  <ItemGroup>
+    <PackageReference Include="Microsoft.Bcl.Cryptography" Version="10.0.16" />
+  </ItemGroup>
+
 </Project>
