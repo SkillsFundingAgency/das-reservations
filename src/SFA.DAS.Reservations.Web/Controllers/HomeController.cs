@@ -122,9 +122,14 @@ public class HomeController(
             Email = config["StubEmail"],
             Id = config["StubId"]
         };
-        var claims = await stubAuthenticationService.GetStubSignInClaims(model);
+        var result = await stubAuthenticationService.GetStubSignInClaims(model);
 
-        await HttpContext.SignInAsync(CookieAuthenticationDefaults.AuthenticationScheme, claims,
+        if (result.ResponseHandled)
+        {
+            return new EmptyResult();
+        }
+
+        await HttpContext.SignInAsync(CookieAuthenticationDefaults.AuthenticationScheme, result.Principal,
             new AuthenticationProperties());
 
         return RedirectToRoute("Signed-in-stub");
